@@ -1,0 +1,133 @@
+/* Beacon — Black Friday deal finder. Midnight-sale theme: deep navy, amber
+   gold, one accent. Mobile-first; the board is a single column on phones. */
+:root {
+  --navy: #0d1526;
+  --navy2: #16233d;
+  --paper: #f6f2ea;
+  --ink: #141a26;
+  --muted: #5b6474;
+  --gold: #f5b301;
+  --gold-ink: #7a5200;
+  --green: #0e7a4f;
+  --red: #b3261e;
+  --line: #d9d2c2;
+  --card: #fffdf8;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+a { color: #0b5fff; }
+a:visited { color: #5b3bbf; }
+
+/* Header */
+header.site {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 14px 20px;
+  background: var(--navy); color: #fff;
+}
+.brand { color: #fff; font-weight: 800; font-size: 22px; letter-spacing: .02em; text-decoration: none; }
+.brand:visited { color: #fff; }
+header.site nav a { color: #ffd75e; margin-left: 18px; text-decoration: none; font-weight: 600; }
+header.site nav a:hover { text-decoration: underline; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 20px 40px; }
+footer { max-width: 1180px; margin: 0 auto; padding: 18px 20px 40px; color: var(--muted); font-size: 14px; }
+footer a { color: var(--muted); }
+
+/* Hero */
+.hero { padding: 34px 0 8px; }
+.kicker { margin: 0 0 6px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--red); }
+.hero h1 { margin: 0 0 10px; font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -.02em; }
+.lede { max-width: 720px; margin: 0; font-size: 18px; color: #2c3444; }
+.stats { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 20px 0 6px; padding: 0; }
+.stats li { font-size: 15px; color: var(--muted); }
+.stats strong { color: var(--ink); font-size: 20px; margin-right: 4px; }
+
+/* Controls */
+.controls {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: end;
+  margin: 22px 0 12px; padding: 16px; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.controls label { font-weight: 600; font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
+.controls label.search { flex: 1 1 260px; }
+.controls input, .controls select {
+  font: inherit; color: var(--ink); padding: 9px 11px;
+  border: 1px solid #b9b2a0; border-radius: 9px; background: #fff; min-width: 0;
+}
+.controls input:focus, .controls select:focus { outline: 3px solid var(--gold); outline-offset: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.chip {
+  font: inherit; font-size: 14px; font-weight: 600; padding: 7px 13px;
+  border: 1px solid #b9b2a0; border-radius: 999px; background: #fff; cursor: pointer;
+}
+.chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.count { color: var(--muted); font-size: 14px; margin: 8px 0 14px; }
+
+/* Deal cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px; display: flex; flex-direction: column;
+}
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.store { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; color: var(--navy); }
+.verdict { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.verdict-new-low { background: #ffe08a; color: var(--gold-ink); }
+.verdict-strong { background: #d7f0e3; color: var(--green); }
+.verdict-modest { background: #e8e6e1; color: var(--muted); }
+.verdict-check-model { background: #fde3e1; color: var(--red); }
+.card h3 { margin: 10px 0 2px; font-size: 19px; line-height: 1.3; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.cat { margin: 0; color: var(--muted); font-size: 14px; }
+.prices { margin: 12px 0 2px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.price { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+.prices.big .price { font-size: 42px; }
+.was { color: var(--muted); text-decoration: line-through; font-size: 17px; }
+.off { background: var(--red); color: #fff; font-weight: 800; font-size: 14px; padding: 2px 8px; border-radius: 6px; }
+.save { margin: 0; font-weight: 700; color: var(--green); }
+.checked { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+.actions { margin: auto 0 0; padding-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-block; background: var(--gold); color: var(--ink); font-weight: 700;
+  text-decoration: none; padding: 10px 16px; border-radius: 9px;
+}
+.btn:hover { background: #ffc93c; }
+.btn.big { font-size: 18px; padding: 13px 22px; }
+.btn.ghost { background: transparent; border: 1px solid #b9b2a0; color: var(--ink); }
+.btn:visited { color: var(--ink); }
+.empty { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.fine { color: var(--muted); font-size: 14px; margin-top: 22px; }
+
+/* Detail page */
+.back { margin: 22px 0 0; }
+.back a { font-weight: 600; }
+.detail { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; margin-top: 12px; }
+.detail h1 { margin: 12px 0 4px; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; }
+.detail h2 { margin: 26px 0 8px; font-size: 20px; }
+.detail .why p, .detail .proof p { margin: 6px 0; }
+.detail .hint { color: var(--muted); }
+.detail dl { display: grid; grid-template-columns: 170px 1fr; gap: 6px 14px; margin: 0; }
+.detail dt { font-weight: 700; color: var(--muted); }
+.detail dd { margin: 0; overflow-wrap: anywhere; }
+.detail .compare { border-top: 1px solid var(--line); margin-top: 20px; }
+.detail .tip { background: #fff7d6; border: 1px solid #ecd27a; border-radius: 9px; padding: 10px 12px; }
+.about ul { padding-left: 20px; }
+.about li { margin: 6px 0; }
+
+@media (max-width: 640px) {
+  main { padding: 0 14px 32px; }
+  header.site { padding: 12px 14px; }
+  .hero { padding-top: 22px; }
+  .controls { padding: 12px; }
+  .detail { padding: 18px 16px; }
+  .detail dl { grid-template-columns: 1fr; gap: 0; }
+  .detail dd { margin-bottom: 10px; }
+  .price { font-size: 26px; }
+}
